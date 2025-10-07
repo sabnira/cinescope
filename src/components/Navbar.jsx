@@ -12,7 +12,7 @@ const Navbar = () => {
     </>
 
     return (
-        <div className="navbar bg-black py-8 ">
+        <div className="navbar w-11/12 mx-auto py-8 bg-black">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -24,7 +24,7 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                <a className="font-merienda text-4xl font-bold text-[#e50914]">CineScope</a>
+                <a className="font-merienda text-2xl md:text-4xl font-bold text-[#e50914]">CineScope</a>
              
                 {/* <a className="btn btn-ghost text-xl text-[#C11119]">CineScope</a> */}
             </div>
