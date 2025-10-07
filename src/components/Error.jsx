@@ -9,7 +9,7 @@ const Error = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-gray-100 text-center">
+    <div className="flex flex-col items-center justify-center h-screen text-center">
         {/* <DynamicTitle></DynamicTitle> */}
       <h2 className="text-8xl font-bold text-red-700">404</h2>
       <p className="mt-4 text-2xl">Oops! Page Not Found</p>
