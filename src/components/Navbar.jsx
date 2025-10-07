@@ -5,14 +5,14 @@ const Navbar = () => {
 
     const links = <>
         <NavLink to="/">Home</NavLink>
-        <NavLink to="/">Add Movies</NavLink>
-        <NavLink to="/">All Movies</NavLink>
-        <NavLink to="/">My Favorites</NavLink>
-        <NavLink to="/">FAQ</NavLink>
+        <NavLink to="/addMovies">Add Movies</NavLink>
+        <NavLink to="/allMovies">All Movies</NavLink>
+        <NavLink to="/favorites">My Favorites</NavLink>
+        <NavLink to="/faq">FAQ</NavLink>
     </>
 
     return (
-        <div className="navbar bg-black">
+        <div className="navbar bg-black py-8 ">
             <div className="navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">

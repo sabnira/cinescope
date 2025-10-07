@@ -8,8 +8,11 @@ const HomeLayout = () => {
             <div className='w-11/12 mx-auto'> 
                 <Navbar></Navbar>
             </div>
-
-            <Banner></Banner>
+            <div className='max-w-6xl mx-auto'>
+                <h2 className="text-4xl py-8">NEW ITEMS OF THIS SEASON:</h2>
+                <Banner></Banner>
+            </div>
+            
 
             <Footer></Footer>
         </div>
