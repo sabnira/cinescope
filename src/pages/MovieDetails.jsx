@@ -17,7 +17,7 @@ const MovieDetails = () => {
         <div className="bg-black pb-20 pt-10">
             <Navbar></Navbar>
 
-            <div className="card shadow-sm flex flex-row md:w-3xl mx-auto border-2 border-amber-400">
+            <div className="card shadow-sm flex flex-row md:w-3xl mx-auto border-2">
                 <figure className="h-[520px] w-1/2">
                     <img
                         className="w-full object-cover"
