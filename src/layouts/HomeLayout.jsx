@@ -6,20 +6,20 @@ import MovieCard from '../components/MovieCard';
 const HomeLayout = () => {
     return (
         <div className='font-sourceSans bg-black'>
-            <div> 
+            <div>
                 <Navbar></Navbar>
             </div>
+
             <div className='w-9/12 mx-auto'>
                 <h2 className="md:text-4xl py-8">NEW MOVIES OF THIS SEASON:</h2>
                 <Banner></Banner>
             </div>
-            
+
             <div class="w-11/12 mx-auto py-10">
                 <h2 className='md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]'>Featured Movies:</h2>
                 <MovieCard></MovieCard>
             </div>
 
-            
             <Footer></Footer>
         </div>
     );

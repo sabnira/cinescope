@@ -40,6 +40,8 @@ const Banner = () => {
         ))}
       </Swiper>
     </div>
+
+    
   );
 };
 
