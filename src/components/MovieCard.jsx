@@ -2,41 +2,45 @@ import { BiCategory } from "react-icons/bi";
 import { MdAccessTime } from "react-icons/md";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 
-const MovieCard = () => {
+const MovieCard = ({ movie, movies, setMovies}) => {
+
+    const {_id, poster, title, genre, duration, releaseYear, rating } = movie;
+
     return (
-        <div className="card bg-base-100 w-96 shadow-sm">
-            <figure className="h-[300px]">
+        <div className="card bg-base-100 shadow-sm">
+            <figure className="h-[400px]">
                 <img
                     className="w-full object-cover"
-                    src="https://i.ibb.co.com/LhnhwdQq/ode14q7-Wt-Dug-FDp78fo9l-Csmay9.webp"
+                    src={poster}
                     alt="movies" />
             </figure>
             <div className="card-body">
-                <h2 className="card-title text-2xl pb-2">Venom</h2>
+                <h2 className="card-title text-2xl pb-2">{title}</h2>
                 <div className="flex gap-1 items-center text-lg">
                     <BiCategory className="text-amber-400"/>
-                    <p>Genre: Thriler</p>
+                    <p>Genre: {genre}</p>
                 </div>
 
                 <div className="flex gap-1 items-center text-lg">
                     <MdAccessTime className="text-blue-500"/>
-                    <p>Duration: 122 minutes</p>
+                    <p>Duration: {duration} minutes</p>
                 </div>
 
                 <div className="flex gap-1 items-center text-lg">
                     <FaRegCalendarAlt  className="text-green-500"/>
-                    <p>Release Year: 2014</p>
+                    <p>Release Year: {releaseYear}</p>
                 </div>
 
                 <div className="flex gap-1 items-center text-lg">
                     <FaStar className="text-orange-500"/>
-                    <p>Rating: 4.5</p>
+                    <p>Rating: {rating}</p>
                 </div>
                
                 
                 <div className="card-actions pt-2">
-                    <button className="btn text-lg bg-[#e50914]">See Details</button>
+                    <NavLink to={`/movieDetails/${_id}`} className="btn text-lg bg-[#e50914]">See Details</NavLink>
                 </div>
             </div>
         </div>

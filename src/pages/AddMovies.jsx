@@ -1,31 +1,73 @@
+import Swal from "sweetalert2";
 import Navbar from "../components/Navbar";
 
 
 const AddMovies = () => {
+
+    const handleAddMovies = e => {
+        e.preventDefault();
+
+        const form = e.target;
+
+        const poster = form.poster.value;
+        const title = form.title.value;
+        const genre = form.genre.value;
+        const duration = form.duration.value;
+        const releaseYear = form.releaseYear.value;
+        const rating = form.rating.value;
+        const summary = form.summary.value;
+
+        const newMovie = { poster, title, genre, duration, releaseYear, rating, summary };
+
+        console.log(newMovie);
+
+        //send data to the server
+        fetch('http://localhost:4000/movie', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(newMovie)
+        })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                if (data.insertedId) {
+                    Swal.fire({
+                        title: 'Congrates!',
+                        text: 'Movie Added Successfully',
+                        icon: "success",
+                        draggable: true
+                    });
+                }
+            })
+
+    }
+
     return (
         <div className="bg-black pb-15">
             <Navbar></Navbar>
 
             <div className="card bg-base-100 w-2xl mx-auto shadow-2xl">
                 <div className="card-body">
-                    <form className="form space-y-6 text-xl">
+                    <form onSubmit={handleAddMovies} className="form space-y-6 text-xl">
 
                         <div className="flex gap-4">
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Poster</label>
-                                <input type="text" name="poster" className="input" placeholder="Poster URL" />
+                                <input type="text" name="poster" className="input" placeholder="Poster URL" required/>
                             </div>
 
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Title</label>
-                                <input type="text" name="title" className="input" placeholder="Movie Title" />
+                                <input type="text" name="title" className="input" placeholder="Movie Title" required/>
                             </div>
                         </div>
 
                         <div className="flex gap-4">
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Genre</label>
-                                <select name="genre" className="select select-bordered" defaultValue="">
+                                <select name="genre" className="select select-bordered" defaultValue="" required>
                                     <option value="" disabled>
                                         Select Genre
                                     </option>
@@ -41,20 +83,25 @@ const AddMovies = () => {
 
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Duration</label>
-                                <input type="number" name="duration" className="input" placeholder="minutes"/>
+                                <input type="number" name="duration" className="input" placeholder="minutes" required />
                             </div>
                         </div>
 
                         <div className="flex gap-4">
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Release Year</label>
-                                <input type="number" name="releaseYear" className="input" placeholder="Year" />
+                                <input type="number" name="releaseYear" className="input" placeholder="Year" required/>
                             </div>
 
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Rating</label>
-                                <input type="number" name="rating" className="input" placeholder="Rating" />
+                                <input type="number" name="rating" className="input" placeholder="Rating" required />
                             </div>
+                        </div>
+
+                        <div className="flex flex-col">
+                            <label className="label pb-2">Summary</label>
+                            <textarea type="text" name="summary" className="textarea textarea-bordered w-full" placeholder="Write a short summary" cols="30" rows="2" required/>
                         </div>
 
 
