@@ -5,6 +5,9 @@ import { BiCategory } from "react-icons/bi";
 import { MdAccessTime } from "react-icons/md";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
+import { MdFavorite } from "react-icons/md";
+import { MdDeleteForever } from "react-icons/md";
+import { GrUpdate } from "react-icons/gr";
 
 
 const MovieDetails = () => {
@@ -14,23 +17,20 @@ const MovieDetails = () => {
     const { poster, title, genre, duration, releaseYear, rating, summary } = movie;
 
     return (
-        <div className="bg-black pb-20 pt-10">
+        <div className="bg-black pb-20">
             <Navbar></Navbar>
 
-            <div className="card shadow-sm flex flex-row md:w-3xl mx-auto border-2">
-                <figure className="h-[520px] w-1/2">
+            <div className="card bg-base-100 flex flex-row md:w-5xl mx-auto p-6">
+                <figure className="h-[600px] w-1/2">
                     <img
                         className="w-full object-cover"
                         src={poster}
                         alt="movies" />
                 </figure>
                 <div className="card-body w-1/2">
-                    <h2 className="card-title text-2xl pb-2 mx-auto">{title}</h2>
+                    <h2 className="card-title text-3xl pb-2">{title}</h2>
 
-                    <div className="flex gap-1 items-center text-lg">
-                        <BiCategory className="text-amber-400" />
-                        <p>{summary}</p>
-                    </div>
+                    <h4 className="text-lg py-4">{summary}</h4>
 
                     <div className="flex gap-1 items-center text-lg">
                         <BiCategory className="text-amber-400" />
@@ -53,9 +53,17 @@ const MovieDetails = () => {
                     </div>
 
 
-                    {/* <div className="card-actions pt-2">
-                        <NavLink to="/movieDetails" className="btn text-lg bg-[#e50914]">See Details</NavLink>
-                    </div> */}
+                    <div className="card-actions pt-6">
+                        <div className="w-full grid grid-cols-2 gap-4">
+
+                            <button className="btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
+                            
+                            <button className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
+                        </div>
+
+                        <button className="w-full btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</button>
+
+                    </div>
                 </div>
             </div>
         </div>
