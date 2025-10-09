@@ -9,9 +9,11 @@ const Navbar = () => {
 
     const links = <>
         <NavLink to="/">Home</NavLink>
-        <NavLink to="/addMovies">Add Movies</NavLink>
         <NavLink to="/allMovies">All Movies</NavLink>
-        <NavLink to="/favoriteMovie">My Favorites</NavLink>
+
+        {user && <NavLink to="/addMovies">Add Movies</NavLink>}
+        {user && <NavLink to="/favoriteMovie">My Favorites</NavLink>}
+        
         <NavLink to="/faq">FAQ</NavLink>
     </>
 
@@ -28,7 +30,7 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                
+
                 <a className="font-merienda text-2xl md:text-4xl font-bold text-[#e50914]">CineScope</a>
 
             </div>

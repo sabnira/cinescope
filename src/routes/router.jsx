@@ -8,6 +8,7 @@ import UpdateMovie from "../pages/UpdateMovie";
 import FavoriteMovies from "../pages/FavoriteMovies";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -17,7 +18,7 @@ const router = createBrowserRouter([
     },
     {
         path: "/addMovies",
-        element: <AddMovies></AddMovies>
+        element: <PrivateRoute><AddMovies></AddMovies></PrivateRoute>
     },
     {
         path: "/movieDetails/:id",
