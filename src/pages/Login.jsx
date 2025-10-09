@@ -1,22 +1,67 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { FcGoogle } from "react-icons/fc";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { AuthContext } from "../provider/AuthContext";
+import Swal from "sweetalert2";
 
 
 const Login = () => {
 
-     const [showPassword, setShowPassword] = useState(false);
+    const { setUser, googleLogin, userLogin } = useContext(AuthContext)
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+
+    const navigate = useNavigate();
 
     const handleSubmit = (e) => {
-        e.preventDefault();
 
+        e.preventDefault();
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value;
 
-        console.log(email, password);
+        // console.log(email, password);
+
+        userLogin(email, password)
+            .then((result) => {
+                const user = result.user;
+                setUser(user);
+                console.log(user);
+                Swal.fire({
+                    title: "Sign up Successfully!",
+                    icon: "success",
+                })
+                    .then(() => {
+                        navigate("/");
+                    })
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                setErrorMessage(errorMessage);
+            })
+    }
+
+    const handleGoogleSignIn = () => {
+        googleLogin()
+            .then((result) => {
+                const user = result.user;
+                setUser(user);
+                console.log(user);
+                Swal.fire({
+                    title: "Login Successfully!",
+                    icon: "success",
+                })
+                    .then(() => {
+                        navigate("/");
+                    })
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                setErrorMessage(errorMessage);
+            })
     }
 
     return (
@@ -44,18 +89,24 @@ const Login = () => {
                             </button>
                         </div>
 
+                        {
+                            errorMessage && <p className="text-red-500">
+                                {errorMessage}
+                            </p>
+                        }
+
                         <div><a className="link link-hover">Forgot password?</a></div>
                         <button className="btn w-full mt-4 bg-[#e50914] text-lg">Log in</button>
-
-                        <div className="divider">or</div>
-
-                        <button className="btn w-full bg-gray-200 text-black text-lg">
-                            Login with Google <FcGoogle className="text-2xl" /></button>
-
-                        <p className="text-center">
-                            Don't Have An Account? <NavLink to="/register" className="text-orange-500 font-bold underline">Sign up</NavLink>
-                        </p>
                     </form>
+
+                    <div className="divider">or</div>
+
+                    <button onClick={handleGoogleSignIn} className="btn w-full bg-gray-200 text-black text-lg mb-2">
+                        Login with Google <FcGoogle className="text-2xl" /></button>
+
+                    <p className="text-center text-lg">
+                        Don't Have An Account? <NavLink to="/register" className="text-orange-500 font-bold underline">Sign up</NavLink>
+                    </p>
                 </div>
             </div>
 

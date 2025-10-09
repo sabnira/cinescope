@@ -1,5 +1,5 @@
 import auth from "../firebase/firebase.config";
-import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
 import { AuthContext } from "./AuthContext";
 import { useState } from "react";
 
@@ -16,6 +16,11 @@ const AuthProvider = ({children}) => {
         return createUserWithEmailAndPassword(auth, email, password)
     }
 
+    const userLogin = (email, password) => {
+        setLoading(true);
+        return signInWithEmailAndPassword(auth, email, password);
+    }
+
     const googleLogin = () => {
         setLoading(true);
         return signInWithPopup(auth, googleProvider);
@@ -27,6 +32,7 @@ const AuthProvider = ({children}) => {
         loading,
         createNewUser,
         googleLogin,
+        userLogin,
     }
 
     return (

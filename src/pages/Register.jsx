@@ -37,7 +37,7 @@ const Register = () => {
                 setUser(user);
                 console.log(user);
                 Swal.fire({
-                    title: "Successfully Sign up!",
+                    title: "Sign up Successfully!",
                     icon: "success",
                 })
                     .then(() => {
@@ -58,7 +58,7 @@ const Register = () => {
                 setUser(user);
                 console.log(user);
                 Swal.fire({
-                    title: "Successfully Login!",
+                    title: "Login Successfully!",
                     icon: "success",
                 })
                     .then(() => {
@@ -109,16 +109,15 @@ const Register = () => {
                             </p>
                         }
 
-                        <div><a className="link link-hover">Forgot password?</a></div>
                         <button className="btn w-full mt-4 bg-[#e50914] text-lg">Sign up</button>
                     </form>
 
                     <div className="divider">or</div>
 
-                    <button onClick={handleGoogleSignIn} className="btn w-full bg-gray-200 text-black text-lg">
+                    <button onClick={handleGoogleSignIn} className="btn w-full bg-gray-200 text-black text-lg mb-2">
                         Login with Google <FcGoogle className="text-2xl" /></button>
 
-                    <p className="text-center">
+                    <p className="text-center text-lg">
                         Already Have An Account? <NavLink to="/login" className="text-orange-500 font-bold underline">Log in</NavLink>
                     </p>
                 </div>
