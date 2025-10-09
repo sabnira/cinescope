@@ -1,9 +1,24 @@
 import { NavLink } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { FcGoogle } from "react-icons/fc";
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 
 const Login = () => {
+
+     const [showPassword, setShowPassword] = useState(false);
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const form = e.target;
+        const email = form.email.value;
+        const password = form.password.value;
+
+        console.log(email, password);
+    }
+
     return (
         <div className="font-sourceSans bg-black pb-20">
             <Navbar></Navbar>
@@ -11,13 +26,23 @@ const Login = () => {
             <div className="card bg-base-100 w-xl mx-auto shadow-2xl">
                 <div className="card-body p-8">
                     <h2 className="text-3xl mx-auto">Log in your Account</h2>
-                    <form className="form space-y-2 text-lg">
+                    <form onSubmit={handleSubmit} className="form space-y-2 text-lg">
 
                         <label className="label">Email: </label>
-                        <input type="email" name="email" className="input w-full" placeholder="Email" required/>
+                        <input type="email" name="email" className="input w-full" placeholder="Email" required />
 
                         <label className="label">Password: </label>
-                        <input type="password" name="password" className="input w-full" placeholder="Password" required/>
+                        <div className="input w-full flex">
+                            <input type={showPassword ? 'text' : 'password'} name="password" placeholder="Password" required />
+
+                            <button
+                                onClick={() => setShowPassword(!showPassword)}
+                                type="button" className="btn btn-xs ">
+                                {
+                                    showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>
+                                }
+                            </button>
+                        </div>
 
                         <div><a className="link link-hover">Forgot password?</a></div>
                         <button className="btn w-full mt-4 bg-[#e50914] text-lg">Log in</button>

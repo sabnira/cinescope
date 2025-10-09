@@ -1,42 +1,126 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { FcGoogle } from "react-icons/fc";
+import { useContext, useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { AuthContext } from "../provider/AuthContext";
+import Swal from "sweetalert2";
 
 
 const Register = () => {
+
+    const { setUser, createNewUser, googleLogin } = useContext(AuthContext)
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+
+    const navigate = useNavigate();
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const form = e.target;
+        // const name = form.name.value;
+        const email = form.email.value;
+        // const photoUrl = form.photoUrl.value;
+        const password = form.password.value;
+
+        const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z]).{6,}$/;
+        if (!passwordRegex.test(password)) {
+            setErrorMessage('Password must be at least 6 characters long and contain both uppercase and lowercase letters.');
+            return;
+        }
+
+        createNewUser(email, password)
+            .then((result) => {
+                const user = result.user;
+                setUser(user);
+                console.log(user);
+                Swal.fire({
+                    title: "Successfully Sign up!",
+                    icon: "success",
+                })
+                    .then(() => {
+                        navigate("/");
+                    })
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                console.log(errorMessage);
+                setErrorMessage(errorMessage);
+            })
+    }
+
+    const handleGoogleSignIn = () => {
+        googleLogin()
+            .then((result) => {
+                const user = result.user;
+                setUser(user);
+                console.log(user);
+                Swal.fire({
+                    title: "Successfully Login!",
+                    icon: "success",
+                })
+                    .then(() => {
+                        navigate("/");
+                    })
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                console.log(errorMessage);
+                setErrorMessage(errorMessage);
+            })
+    }
+
     return (
-         <div className="font-sourceSans bg-black pb-20">
+        <div className="font-sourceSans bg-black pb-20">
             <Navbar></Navbar>
 
             <div className="card bg-base-100 w-xl mx-auto shadow-2xl">
                 <div className="card-body p-8">
                     <h2 className="text-3xl mx-auto">Register in your Account</h2>
-                    <form className="form space-y-2 text-lg">
+                    <form onSubmit={handleSubmit} className="form space-y-2 text-lg">
 
                         <label className="label">Name: </label>
-                        <input type="text" name="name" className="input w-full" placeholder="Name" required/>
+                        <input type="text" name="name" className="input w-full" placeholder="Name" required />
 
                         <label className="label">Email: </label>
-                        <input type="email" name="email" className="input w-full" placeholder="Email" required/>
+                        <input type="email" name="email" className="input w-full" placeholder="Email" required />
 
                         <label className="label">Photo URL: </label>
-                        <input type="text" name="photoUrl" className="input w-full" placeholder="URL" required/>
+                        <input type="text" name="photoUrl" className="input w-full" placeholder="URL" required />
 
                         <label className="label">Password: </label>
-                        <input type="password" name="password" className="input w-full" placeholder="Password" required/>
+                        <div className="input w-full flex">
+                            <input type={showPassword ? 'text' : 'password'} name="password" placeholder="Password" required autoComplete="" />
+
+                            <button
+                                onClick={() => setShowPassword(!showPassword)}
+                                type="button" className="btn btn-xs ">
+                                {
+                                    showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>
+                                }
+                            </button>
+                        </div>
+
+                        {
+                            errorMessage && <p className="text-red-500">
+                                {errorMessage}
+                            </p>
+                        }
 
                         <div><a className="link link-hover">Forgot password?</a></div>
                         <button className="btn w-full mt-4 bg-[#e50914] text-lg">Sign up</button>
-
-                        <div className="divider">or</div>
-
-                        <button className="btn w-full bg-gray-200 text-black text-lg">
-                            Login with Google <FcGoogle className="text-2xl" /></button>
-
-                        <p className="text-center">
-                            Already Have An Account? <NavLink to="/login" className="text-orange-500 font-bold underline">Log in</NavLink>
-                        </p>
                     </form>
+
+                    <div className="divider">or</div>
+
+                    <button onClick={handleGoogleSignIn} className="btn w-full bg-gray-200 text-black text-lg">
+                        Login with Google <FcGoogle className="text-2xl" /></button>
+
+                    <p className="text-center">
+                        Already Have An Account? <NavLink to="/login" className="text-orange-500 font-bold underline">Log in</NavLink>
+                    </p>
                 </div>
             </div>
 
