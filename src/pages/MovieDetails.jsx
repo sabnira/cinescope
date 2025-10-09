@@ -1,4 +1,4 @@
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
 import { BiCategory } from "react-icons/bi";
@@ -8,13 +8,48 @@ import { FaStar } from "react-icons/fa";
 import { MdFavorite } from "react-icons/md";
 import { MdDeleteForever } from "react-icons/md";
 import { GrUpdate } from "react-icons/gr";
+import Swal from "sweetalert2";
 
 
 const MovieDetails = () => {
 
     const movie = useLoaderData();
+    const navigate = useNavigate();
 
-    const { poster, title, genre, duration, releaseYear, rating, summary } = movie;
+    const { _id, poster, title, genre, duration, releaseYear, rating, summary } = movie;
+
+    const handleDelete = _id => {
+        console.log(_id);
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                fetch(`http://localhost:4000/movie/${_id}`, {
+                    method: 'DELETE'
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log(data);
+                        if (data.deletedCount > 0) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Movie has been deleted.",
+                                icon: "success"
+                            });
+                        }
+                        navigate("/");
+                    })
+            }
+        });
+    }
 
     return (
         <div className="bg-black pb-20">
@@ -56,8 +91,8 @@ const MovieDetails = () => {
                     <div className="card-actions pt-6">
                         <div className="w-full grid grid-cols-2 gap-4">
 
-                            <button className="btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
-                            
+                            <button onClick={() => handleDelete(_id)} className="btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
+
                             <button className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
                         </div>
 

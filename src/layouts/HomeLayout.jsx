@@ -25,7 +25,7 @@ const HomeLayout = () => {
             <div className="w-11/12 mx-auto py-10">
                 <h2 className='md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]'>Featured Movies:</h2>
 
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
+                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8'>
                 {
                     movies.map(movie => <MovieCard
                     key={movie._id}
