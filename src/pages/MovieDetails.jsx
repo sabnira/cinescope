@@ -1,4 +1,4 @@
-import { useLoaderData, useNavigate } from "react-router-dom";
+import { NavLink, useLoaderData, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
 import { BiCategory } from "react-icons/bi";
@@ -43,9 +43,11 @@ const MovieDetails = () => {
                                 title: "Deleted!",
                                 text: "Movie has been deleted.",
                                 icon: "success"
+                            })
+                            .then(() => {
+                                navigate("/");
                             });
                         }
-                        navigate("/");
                     })
             }
         });
@@ -96,7 +98,7 @@ const MovieDetails = () => {
                             <button className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
                         </div>
 
-                        <button className="w-full btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</button>
+                        <NavLink to={`/updateMovie/${_id}`} className="w-full btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</NavLink>
 
                     </div>
                 </div>

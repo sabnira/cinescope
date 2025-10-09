@@ -4,6 +4,7 @@ import HomeLayout from "../layouts/HomeLayout";
 import AddMovies from "../pages/AddMovies";
 import Faq from "../components/faq";
 import MovieDetails from "../pages/MovieDetails";
+import UpdateMovie from "../pages/UpdateMovie";
 
 const router = createBrowserRouter([
     {
@@ -18,6 +19,11 @@ const router = createBrowserRouter([
     {
         path: "/movieDetails/:id",
         element: <MovieDetails></MovieDetails>,
+        loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
+    },
+    {
+        path: "/updateMovie/:id",
+        element: <UpdateMovie></UpdateMovie>,
         loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
     },
     {
