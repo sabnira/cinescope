@@ -1,10 +1,16 @@
+import { AuthContext } from "./AuthContext";
 
 
-const AuthProvider = () => {
+const AuthProvider = ({children}) => {
+
+    const authInfo = {
+
+    }
+
     return (
-        <div>
-            
-        </div>
+        <AuthContext.Provider value={authInfo}>
+            {children}
+        </AuthContext.Provider>
     );
 };
 
