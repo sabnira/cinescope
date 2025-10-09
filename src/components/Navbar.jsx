@@ -1,7 +1,11 @@
+import { useContext } from "react";
 import { NavLink } from "react-router-dom";
-
+import { AuthContext } from "../provider/AuthContext";
+import { CgProfile } from "react-icons/cg";
 
 const Navbar = () => {
+
+    const { user, logOut } = useContext(AuthContext);
 
     const links = <>
         <NavLink to="/">Home</NavLink>
@@ -24,9 +28,9 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
+                
                 <a className="font-merienda text-2xl md:text-4xl font-bold text-[#e50914]">CineScope</a>
-             
-                {/* <a className="btn btn-ghost text-xl text-[#C11119]">CineScope</a> */}
+
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1 space-x-4 text-lg">
@@ -34,8 +38,33 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end space-x-2 text-lg">
-                <NavLink to="/login" className="btn bg-[#e50914]">Login</NavLink>
-                <NavLink to="/register" className="btn bg-[#e50914]">Register</NavLink>
+                {
+                    user ?
+                        <>
+                            <div className="tooltip tooltip-left" data-tip={user && user?.name}>
+                                
+                                <div className="w-10 h-10 rounded-3xl overflow-hidden">
+                                    {user?.photoUrl ? (
+                                        <img
+                                            className="w-full h-full object-cover"
+                                            src={user.photoUrl}
+                                            alt="User Profile"
+                                        />
+                                    ) : (
+                                        <CgProfile className="w-full h-full text-gray-400" />
+                                    )}
+                                </div>
+                            </div>
+
+                            <button onClick={logOut} className="btn bg-[#e50914] ml-2">Logout</button>
+                        </>
+                        :
+                        <>
+                            <NavLink to="/login" className="btn bg-[#e50914]">Login</NavLink>
+                            <NavLink to="/register" className="btn bg-[#e50914]">Register</NavLink>
+                        </>
+                }
+
             </div>
         </div>
     );
