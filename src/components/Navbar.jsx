@@ -7,7 +7,7 @@ const Navbar = () => {
         <NavLink to="/">Home</NavLink>
         <NavLink to="/addMovies">Add Movies</NavLink>
         <NavLink to="/allMovies">All Movies</NavLink>
-        <NavLink to="/favorites">My Favorites</NavLink>
+        <NavLink to="/favoriteMovie">My Favorites</NavLink>
         <NavLink to="/faq">FAQ</NavLink>
     </>
 

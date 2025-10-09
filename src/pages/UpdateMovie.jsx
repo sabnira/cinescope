@@ -53,7 +53,7 @@ const UpdateMovie = () => {
     }
 
     return (
-        <div className="bg-black pb-15">
+        <div className="font-sourceSans bg-black pb-15">
             <Navbar></Navbar>
 
             <div className="card bg-base-100 w-2xl mx-auto shadow-2xl">

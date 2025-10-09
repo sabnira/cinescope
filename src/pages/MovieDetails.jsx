@@ -54,7 +54,7 @@ const MovieDetails = () => {
     }
 
     return (
-        <div className="bg-black pb-20">
+        <div className="font-sourceSans bg-black pb-20">
             <Navbar></Navbar>
 
             <div className="card bg-base-100 flex flex-row md:w-5xl mx-auto p-6">
@@ -95,7 +95,7 @@ const MovieDetails = () => {
 
                             <button onClick={() => handleDelete(_id)} className="btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
 
-                            <button className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
+                            <NavLink to="/favoriteMovie" className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</NavLink>
                         </div>
 
                         <NavLink to={`/updateMovie/${_id}`} className="w-full btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</NavLink>

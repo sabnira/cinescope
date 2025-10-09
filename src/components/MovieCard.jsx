@@ -4,7 +4,7 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 
-const MovieCard = ({ movie, movies, setMovies}) => {
+const MovieCard = ({ movie }) => {
 
     const {_id, poster, title, genre, duration, releaseYear, rating } = movie;
 
