@@ -43,13 +43,13 @@ const Navbar = () => {
                 {
                     user ?
                         <>
-                            <div className="tooltip tooltip-left" data-tip={user && user?.name}>
+                            <div className="tooltip tooltip-left" data-tip={user && user?.displayName}>
                                 
                                 <div className="w-10 h-10 rounded-3xl overflow-hidden">
-                                    {user?.photoUrl ? (
+                                    {user?.photoURL ? (
                                         <img
                                             className="w-full h-full object-cover"
-                                            src={user.photoUrl}
+                                            src={user.photoURL}
                                             alt="User Profile"
                                         />
                                     ) : (

@@ -22,18 +22,17 @@ const router = createBrowserRouter([
     },
     {
         path: "/movieDetails/:id",
-        element: <MovieDetails></MovieDetails>,
+        element: <PrivateRoute><MovieDetails></MovieDetails></PrivateRoute>,
         loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
     },
     {
         path: "/updateMovie/:id",
-        element: <UpdateMovie></UpdateMovie>,
+        element: <PrivateRoute><UpdateMovie></UpdateMovie></PrivateRoute>,
         loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
     },
     {
         path: "/favoriteMovie",
-        element: <FavoriteMovies></FavoriteMovies>,
-        // loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
+        element: <PrivateRoute><FavoriteMovies></FavoriteMovies></PrivateRoute>,
     },
     {
         path: "/login",

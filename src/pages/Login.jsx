@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { FcGoogle } from "react-icons/fc";
 import { useContext, useState } from "react";
@@ -15,6 +15,10 @@ const Login = () => {
     const [errorMessage, setErrorMessage] = useState('');
 
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // console.log(location);
+    // console.log(location.state);
 
     const handleSubmit = (e) => {
 
@@ -35,7 +39,7 @@ const Login = () => {
                     icon: "success",
                 })
                     .then(() => {
-                        navigate("/");
+                        navigate(location?.state ? location.state : "/");
                     })
             })
             .catch((error) => {
@@ -55,7 +59,7 @@ const Login = () => {
                     icon: "success",
                 })
                     .then(() => {
-                        navigate("/");
+                        navigate(location?.state ? location.state : "/");
                     })
             })
             .catch((error) => {

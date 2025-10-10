@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { FcGoogle } from "react-icons/fc";
 import { useContext, useState } from "react";
@@ -9,20 +9,21 @@ import Swal from "sweetalert2";
 
 const Register = () => {
 
-    const { setUser, createNewUser, googleLogin } = useContext(AuthContext)
+    const { setUser, createNewUser, googleLogin, updateUserProfile } = useContext(AuthContext)
 
     const [showPassword, setShowPassword] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
 
     const navigate = useNavigate();
+    const location = useLocation();
 
     const handleSubmit = (e) => {
         e.preventDefault();
 
         const form = e.target;
-        // const name = form.name.value;
+        const name = form.name.value;
         const email = form.email.value;
-        // const photoUrl = form.photoUrl.value;
+        const photoUrl = form.photoUrl.value;
         const password = form.password.value;
 
         const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z]).{6,}$/;
@@ -36,12 +37,21 @@ const Register = () => {
                 const user = result.user;
                 setUser(user);
                 console.log(user);
+
+                updateUserProfile({displayName: name , photoURL: photoUrl})
+                .then(()=>{
+                    navigate("/");
+                })
+                .catch(err=>{
+                    console.log(err);
+                })
+
                 Swal.fire({
                     title: "Sign up Successfully!",
                     icon: "success",
                 })
                     .then(() => {
-                        navigate("/");
+                        navigate(location?.state ? location.state : "/");
                     })
             })
             .catch((error) => {
@@ -57,12 +67,13 @@ const Register = () => {
                 const user = result.user;
                 setUser(user);
                 console.log(user);
+
                 Swal.fire({
                     title: "Login Successfully!",
                     icon: "success",
                 })
                     .then(() => {
-                        navigate("/");
+                        navigate(location?.state ? location.state : "/");
                     })
             })
             .catch((error) => {
