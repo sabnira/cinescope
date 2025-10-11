@@ -3,13 +3,11 @@ import Banner from '../components/Banner';
 import Footer from '../components/Footer';
 import MovieCard from '../components/MovieCard';
 import { useLoaderData } from 'react-router-dom';
-import { useState } from 'react';
+
 
 const HomeLayout = () => {
 
-    const loadedMovies = useLoaderData();
-
-    const [movies, setMovies] = useState(loadedMovies);
+    const movies = useLoaderData();
 
     return (
         <div className='font-sourceSans bg-black'>
@@ -30,8 +28,6 @@ const HomeLayout = () => {
                     movies.map(movie => <MovieCard
                     key={movie._id}
                     movie={movie}
-                    movies={movies}
-                    setMovies={setMovies}
                     ></MovieCard>)
                 }
                 </div>

@@ -9,9 +9,13 @@ import { MdFavorite } from "react-icons/md";
 import { MdDeleteForever } from "react-icons/md";
 import { GrUpdate } from "react-icons/gr";
 import Swal from "sweetalert2";
+import { useContext } from "react";
+import { AuthContext } from "../provider/AuthContext";
 
 
 const MovieDetails = () => {
+
+    const { user } = useContext(AuthContext);
 
     const movie = useLoaderData();
     const navigate = useNavigate();
@@ -44,13 +48,45 @@ const MovieDetails = () => {
                                 text: "Movie has been deleted.",
                                 icon: "success"
                             })
-                            .then(() => {
-                                navigate("/");
-                            });
+                                .then(() => {
+                                    navigate("/");
+                                });
                         }
                     })
             }
         });
+    }
+
+    const handleAddFavorite = () => {
+
+        const favoriteMovie = {
+            movieId: _id, userEmail: user.email, title, poster, genre, duration, releaseYear, rating, summary
+        };
+
+        fetch('http://localhost:4000/favoriteMovie', {
+            method: 'POST',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(favoriteMovie)
+        })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                if (data.insertedId) {
+                    Swal.fire({
+                        title: 'Added!!',
+                        text: 'Favorite Movie Added Successfully',
+                        icon: "success",
+                    });
+                } else if (data.message === 'Movie already in favorites') {
+                    Swal.fire({
+                        title: 'Already Added',
+                        text: 'This movie is already in your favorites list.',
+                        icon: 'info'
+                    });
+                }
+            })
     }
 
     return (
@@ -95,7 +131,8 @@ const MovieDetails = () => {
 
                             <button onClick={() => handleDelete(_id)} className="btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
 
-                            <NavLink to="/favoriteMovie" className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</NavLink>
+                            <button onClick={() => handleAddFavorite()} className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
+
                         </div>
 
                         <NavLink to={`/updateMovie/${_id}`} className="w-full btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</NavLink>

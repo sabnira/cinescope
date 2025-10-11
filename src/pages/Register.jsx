@@ -38,13 +38,13 @@ const Register = () => {
                 setUser(user);
                 console.log(user);
 
-                updateUserProfile({displayName: name , photoURL: photoUrl})
-                .then(()=>{
-                    navigate("/");
-                })
-                .catch(err=>{
-                    console.log(err);
-                })
+                updateUserProfile({ displayName: name, photoURL: photoUrl })
+                    .then(() => {
+                        navigate("/");
+                    })
+                    .catch(err => {
+                        console.log(err);
+                    })
 
                 Swal.fire({
                     title: "Sign up Successfully!",

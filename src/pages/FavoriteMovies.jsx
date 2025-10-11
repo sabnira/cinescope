@@ -1,46 +1,113 @@
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../provider/AuthContext";
 import Navbar from "../components/Navbar";
-
+import { BiCategory } from "react-icons/bi";
+import { MdAccessTime } from "react-icons/md";
+import { FaRegCalendarAlt, FaStar } from "react-icons/fa";
+import Swal from "sweetalert2";
 
 const FavoriteMovies = () => {
+    const { user } = useContext(AuthContext);
+    const [favorites, setFavorites] = useState([]);
+
+    // Fetch favorites for logged-in user
+    useEffect(() => {
+        if (user?.email) {
+            fetch(`http://localhost:4000/favoriteMovie?email=${user.email}`)
+                .then((res) => res.json())
+                .then((data) => setFavorites(data))
+                .catch((error) => console.error("Error fetching favorites:", error));
+        }
+    }, [user]);
+
+
+    const handleDeleteFavorite = (id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This will remove the movie from your favorites list!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#e50914",
+            cancelButtonColor: "#333",
+            confirmButtonText: "Yes, Remove it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`http://localhost:4000/favoriteMovie/${id}`, {
+                    method: "DELETE",
+                })
+                    .then((res) => res.json())
+                    .then((data) => {
+                        if (data.deletedCount > 0) {
+                            Swal.fire("Removed!", "Movie removed from favorites.", "success");
+                            // Remove from UI instantly
+                            setFavorites(favorites.filter((fav) => fav._id !== id));
+                        }
+                    });
+            }
+        });
+    };
+
     return (
-        <div className="font-sourceSans bg-black pb-20">
-            <Navbar></Navbar>
+        <div className="font-sourceSans bg-black min-h-screen pb-20 text-white">
+            <Navbar />
 
-            {/* <div className="card bg-base-100 shadow-sm">
-                <figure className="h-[290px]">
-                    <img
-                        className="w-full object-cover"
-                        src={poster}
-                        alt="movies" />
-                </figure>
-                <div className="card-body">
-                    <h2 className="card-title text-xl pb-2">{title}</h2>
-                    <div className="flex gap-1 items-center text-sm">
-                        <BiCategory className="text-amber-400" />
-                        <p>Genre: {genre}</p>
+            <div className="container mx-auto pt-10 px-6">
+
+                <h2 className='md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]'>My Favorite Movies:</h2>
+
+                {favorites.length === 0 ? (
+                    <p className="text-center text-gray-400">No favorite movies yet.</p>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+                        {favorites.map((movie) => (
+                            <div
+                                key={movie._id}
+                                className="card bg-base-100 shadow-md"
+                            >
+                                <figure className="h-[300px]">
+                                    <img
+                                        className="w-full h-full object-cover"
+                                        src={movie.poster}
+                                        alt={movie.title}
+                                    />
+                                </figure>
+                                <div className="card-body">
+                                    <h2 className="card-title text-xl pb-2">{movie.title}</h2>
+
+                                    <div className="flex gap-1 items-center text-sm">
+                                        <BiCategory className="text-amber-400" />
+                                        <p>Genre: {movie.genre}</p>
+                                    </div>
+
+                                    <div className="flex gap-1 items-center text-sm">
+                                        <MdAccessTime className="text-blue-500" />
+                                        <p>Duration: {movie.duration} minutes</p>
+                                    </div>
+
+                                    <div className="flex gap-1 items-center text-sm">
+                                        <FaRegCalendarAlt className="text-green-500" />
+                                        <p>Release Year: {movie.releaseYear}</p>
+                                    </div>
+
+                                    <div className="flex gap-1 items-center text-sm">
+                                        <FaStar className="text-orange-500" />
+                                        <p>Rating: {movie.rating}</p>
+                                    </div>
+
+                                    <div className="card-actions pt-4">
+                                        <button
+                                            onClick={() => handleDeleteFavorite(movie._id)}
+                                            className="btn bg-[#e50914] text-white hover:bg-red-600 w-full"
+                                        >
+                                            Remove Favorites
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
                     </div>
-
-                    <div className="flex gap-1 items-center text-sm">
-                        <MdAccessTime className="text-blue-500" />
-                        <p>Duration: {duration} minutes</p>
-                    </div>
-
-                    <div className="flex gap-1 items-center text-sm">
-                        <FaRegCalendarAlt className="text-green-500" />
-                        <p>Release Year: {releaseYear}</p>
-                    </div>
-
-                    <div className="flex gap-1 items-center text-sm">
-                        <FaStar className="text-orange-500" />
-                        <p>Rating: {rating}</p>
-                    </div>
-
-
-                    <div className="card-actions pt-2">
-                        <NavLink to={`/movieDetails/${_id}`} className="btn bg-[#e50914]">See Details</NavLink>
-                    </div>
-                </div>
-            </div> */}
+                )}
+            </div>
         </div>
     );
 };
