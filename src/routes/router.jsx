@@ -9,6 +9,7 @@ import FavoriteMovies from "../pages/FavoriteMovies";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
+import AllMovies from "../pages/AllMovies";
 
 const router = createBrowserRouter([
     {
@@ -33,6 +34,11 @@ const router = createBrowserRouter([
     {
         path: "/favoriteMovie",
         element: <PrivateRoute><FavoriteMovies></FavoriteMovies></PrivateRoute>,
+    },
+    {
+        path: "/allMovies",
+        element: <AllMovies></AllMovies>,
+        loader: () => fetch('http://localhost:4000/movie'),
     },
     {
         path: "/login",
