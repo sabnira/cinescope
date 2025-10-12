@@ -2,12 +2,16 @@ import Navbar from '../components/Navbar';
 import Banner from '../components/Banner';
 import Footer from '../components/Footer';
 import MovieCard from '../components/MovieCard';
-import { useLoaderData } from 'react-router-dom';
+import { NavLink, useLoaderData } from 'react-router-dom';
 
 
 const HomeLayout = () => {
 
     const movies = useLoaderData();
+
+    const topRatedMovies = [...movies]
+        .sort((a, b) => b.rating - a.rating)
+        .slice(0, 5);
 
     return (
         <div className='font-sourceSans bg-black'>
@@ -25,14 +29,16 @@ const HomeLayout = () => {
 
                 <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8'>
                 {
-                    movies.map(movie => <MovieCard
+                    topRatedMovies.map(movie => <MovieCard
                     key={movie._id}
                     movie={movie}
                     ></MovieCard>)
                 }
                 </div>
-            
             </div>
+             <div className='text-center pb-10'>
+                <NavLink to="/allMovies" className="btn px-12 mx-auto bg-white text-black">View All</NavLink>
+             </div>
 
             <Footer></Footer>
         </div>

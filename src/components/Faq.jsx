@@ -7,10 +7,9 @@ const Faq = () => {
             <div id="faqs" className="py-8 w-6/12 mx-auto">
                 <div className="space-y-2">
 
-                    <h4 data-aos="slide-up" className="text-[#e50914] font-bold text-lg font-gloock m-0">FAQs</h4>
-                    <p data-aos="slide-up" className="text-[#e50914] text-4xl pb-6">Answers to Your Movie Questions</p>
+                    <p className=" text-4xl pb-6">Frequently Asked Questions</p>
 
-                    <div className="collapse collapse-plus border p-2">
+                    <div className="collapse collapse-plus border p-2 bg-base-300">
                         <input type="radio" name="my-accordion-3" defaultChecked />
                         <div className="collapse-title font-thin text-xl">How do I create an account?</div>
                         <div className="collapse-content text-gray-300">
@@ -18,7 +17,7 @@ const Faq = () => {
                         </div>
                     </div>
 
-                    <div className="collapse collapse-plus border p-2">
+                    <div className="collapse collapse-plus border p-2 bg-base-300">
                         <input type="radio" name="my-accordion-3" />
                         <div className="collapse-title font-thin text-xl">Can I watch movies for free?</div>
                         <div className="collapse-content text-gray-300">
@@ -26,7 +25,7 @@ const Faq = () => {
                         </div>
                     </div>
 
-                    <div className="collapse collapse-plus border p-2">
+                    <div className="collapse collapse-plus border p-2 bg-base-300">
                         <input type="radio" name="my-accordion-3" />
                         <div className="collapse-title font-thin text-xl">How do I add a movie to my favorites?</div>
                         <div className="collapse-content text-gray-300">
@@ -34,7 +33,7 @@ const Faq = () => {
                         </div>
                     </div>
 
-                    <div className="collapse collapse-plus border p-2">
+                    <div className="collapse collapse-plus border p-2 bg-base-300">
                         <input type="radio" name="my-accordion-3" />
                         <div className="collapse-title font-thin text-xl">Can I download movies to watch offline?</div>
                         <div className="collapse-content text-gray-300">
@@ -42,7 +41,7 @@ const Faq = () => {
                         </div>
                     </div>
 
-                    <div className="collapse collapse-plus border p-2">
+                    <div className="collapse collapse-plus border p-2 bg-base-300">
                         <input type="radio" name="my-accordion-3" />
                         <div className="collapse-title font-thin text-xl">How can I cancel my subscription?</div>
                         <div className="collapse-content text-gray-300">

@@ -11,6 +11,7 @@ import { GrUpdate } from "react-icons/gr";
 import Swal from "sweetalert2";
 import { useContext } from "react";
 import { AuthContext } from "../provider/AuthContext";
+import { Rating } from "react-simple-star-rating";
 
 
 const MovieDetails = () => {
@@ -120,9 +121,15 @@ const MovieDetails = () => {
                         <p>Release Year: {releaseYear}</p>
                     </div>
 
-                    <div className="flex gap-1 items-center text-lg">
-                        <FaStar className="text-orange-500" />
-                        <p>Rating: {rating}</p>
+                    <div className="flex gap-2 items-center">
+                        <h4>Rating: </h4>
+                        <Rating
+                            readonly
+                            initialValue={rating}
+                            size={22}
+                            fillColor="#facc15"
+                            emptyColor="#d1d5db"
+                        />
                     </div>
 
 

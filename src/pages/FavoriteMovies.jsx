@@ -5,6 +5,7 @@ import { BiCategory } from "react-icons/bi";
 import { MdAccessTime } from "react-icons/md";
 import { FaRegCalendarAlt, FaStar } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { Rating } from "react-simple-star-rating";
 
 const FavoriteMovies = () => {
     const { user } = useContext(AuthContext);
@@ -64,14 +65,14 @@ const FavoriteMovies = () => {
                                 key={movie._id}
                                 className="card bg-base-100 shadow-md"
                             >
-                                <figure className="h-[300px]">
+                                <figure className="h-[270px]">
                                     <img
                                         className="w-full h-full object-cover"
                                         src={movie.poster}
                                         alt={movie.title}
                                     />
                                 </figure>
-                                <div className="card-body">
+                                <div className="card-body p-4">
                                     <h2 className="card-title text-xl pb-2">{movie.title}</h2>
 
                                     <div className="flex gap-1 items-center text-sm">
@@ -89,9 +90,15 @@ const FavoriteMovies = () => {
                                         <p>Release Year: {movie.releaseYear}</p>
                                     </div>
 
-                                    <div className="flex gap-1 items-center text-sm">
-                                        <FaStar className="text-orange-500" />
-                                        <p>Rating: {movie.rating}</p>
+                                    <div className="flex gap-2 items-center">
+                                        <h4>Rating: </h4>
+                                        <Rating
+                                            readonly
+                                            initialValue={movie.rating}
+                                            size={22}
+                                            fillColor="#facc15"
+                                            emptyColor="#d1d5db"
+                                        />
                                     </div>
 
                                     <div className="card-actions pt-4">

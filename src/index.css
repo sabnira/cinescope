@@ -19,3 +19,7 @@
 .swiper-pagination-bullet-active {
   background: #e50914 !important; 
 }
+
+.star-svg{
+  display: inline-block;
+}

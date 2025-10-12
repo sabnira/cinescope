@@ -1,13 +1,23 @@
 import Swal from "sweetalert2";
 import Navbar from "../components/Navbar";
 import { NavLink, useLoaderData, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Rating } from "react-simple-star-rating";
 
 const UpdateMovie = () => {
 
     const movie = useLoaderData();
     const navigate = useNavigate();
 
-    const { _id, poster, title, genre, duration, releaseYear, rating, summary } = movie;
+    const { _id, poster, title, genre, duration, releaseYear, rating: initialRating, summary } = movie;
+
+    const [ratingValue, setRatingValue] = useState(Number(initialRating) || 0);
+
+    const handleRating = (rate) => {
+        setRatingValue(rate);
+    };
+
+
 
     const handleUpdateMovie = e => {
         e.preventDefault();
@@ -19,7 +29,7 @@ const UpdateMovie = () => {
         const genre = form.genre.value;
         const duration = form.duration.value;
         const releaseYear = form.releaseYear.value;
-        const rating = form.rating.value;
+        const rating = ratingValue;
         const summary = form.summary.value;
 
         const updatedMovie = { poster, title, genre, duration, releaseYear, rating, summary };
@@ -43,9 +53,9 @@ const UpdateMovie = () => {
                         text: 'Movie Updated Successfully',
                         icon: "success",
                     })
-                    .then(() => {
-                        navigate(`/movieDetails/${_id}`);
-                    });
+                        .then(() => {
+                            navigate(`/movieDetails/${_id}`);
+                        });
                 }
 
             })
@@ -101,10 +111,21 @@ const UpdateMovie = () => {
                                 <input type="number" name="releaseYear" defaultValue={releaseYear} className="input" placeholder="Year" required />
                             </div>
 
+                            {/* Star Rating */}
                             <div className="flex flex-col md:w-1/2">
                                 <label className="label pb-2">Rating</label>
-                                <input type="number" name="rating" defaultValue={rating} className="input" placeholder="Rating" required />
+                                <div className="">
+                                    <Rating
+                                        onClick={handleRating}
+                                        initialValue={ratingValue}
+                                        size={25}
+                                        fillColor="#facc15"
+                                        emptyColor="#d1d5db"
+                                        transition
+                                    />
+                                </div>
                             </div>
+
                         </div>
 
                         <div className="flex flex-col">
