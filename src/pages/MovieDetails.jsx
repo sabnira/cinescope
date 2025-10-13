@@ -92,10 +92,13 @@ const MovieDetails = () => {
     }
 
     return (
-        <div className="font-sourceSans bg-black pb-20">
-            <Navbar></Navbar>
+        <div className="font-sourceSans">
 
-            <div className="card bg-base-100 grid grid-cols-1 md:grid-cols-2 md:w-5xl mx-auto p-6">
+            <div className="bg-base-200">
+                <Navbar></Navbar>
+            </div>
+
+            <div className="card bg-base-200 grid grid-cols-1 md:grid-cols-2 md:w-5xl mx-auto p-6 my-20 rounded-none">
 
                 <figure className="h-[600px]">
                     <img

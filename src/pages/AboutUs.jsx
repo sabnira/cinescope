@@ -5,7 +5,7 @@ import image from "../assets/camera_18996771.png"
 
 const AboutUs = () => {
     return (
-        <div className="font-sourceSans bg-black text-gray-300">
+        <div className="font-sourceSans ">
             <Navbar />
 
             {/* About Section */}
@@ -15,7 +15,7 @@ const AboutUs = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
 
                         <div className="space-y-5">
-                            <h2 className="text-4xl font-semibold text-white mb-8 border-l-4 border-[#e50914] pl-3">About Us</h2>
+                            <h2 className="text-4xl font-semibold mb-8 border-l-4 border-[#e50914] pl-3">About Us</h2>
                             <p className="text-lg leading-relaxed">
                                 Welcome to <span className="text-[#e50914] font-semibold">CineStream</span> —
                                 your ultimate destination for streaming movies and TV shows. We

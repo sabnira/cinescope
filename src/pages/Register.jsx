@@ -85,10 +85,13 @@ const Register = () => {
     }
 
     return (
-        <div className="font-sourceSans bg-black pb-20">
-            <Navbar></Navbar>
+        <div className="font-sourceSans">
 
-            <div className="card bg-base-100 mx-2 md:w-xl md:mx-auto shadow-2xl">
+             <div className="bg-base-200">
+                <Navbar></Navbar>
+            </div>
+
+            <div className="card bg-base-200 mx-2 md:w-xl md:mx-auto my-20 rounded-none">
                 <div className="card-body p-8">
                     <h2 className="text-3xl mx-auto">Register in your Account</h2>
                     <form onSubmit={handleSubmit} className="form space-y-2 text-lg">
@@ -121,12 +124,12 @@ const Register = () => {
                             </p>
                         }
 
-                        <button className="btn w-full mt-4 bg-[#e50914] text-lg">Sign up</button>
+                        <button className="btn w-full mt-4 text-white bg-[#e50914] text-lg">Sign up</button>
                     </form>
 
                     <div className="divider">or</div>
 
-                    <button onClick={handleGoogleSignIn} className="btn w-full bg-gray-200 text-black text-lg mb-2">
+                    <button onClick={handleGoogleSignIn} className="btn w-full bg-white text-black text-lg mb-2">
                         Login with Google <FcGoogle className="text-2xl" /></button>
 
                     <p className="text-center text-lg">

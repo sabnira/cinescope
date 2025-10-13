@@ -50,10 +50,12 @@ const FavoriteMovies = () => {
     };
 
     return (
-        <div className="font-sourceSans bg-black min-h-screen pb-20 text-white">
+        <div className="font-sourceSans">
             <Navbar />
 
-            <div className="container mx-auto pt-10 px-6">
+            <div className="py-20 bg-base-200">
+           
+            <div className="w-11/12 mx-auto">
 
                 <h2 className='md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]'>My Favorite Movies:</h2>
 
@@ -116,7 +118,8 @@ const FavoriteMovies = () => {
                     </div>
                 )}
             </div>
-
+            
+            </div>
             <Footer></Footer>
         </div>
     );

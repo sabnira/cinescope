@@ -17,17 +17,18 @@ const HomeLayout = () => {
         .slice(0, 5);
 
     return (
-        <div className='font-sourceSans bg-black'>
-            <div>
+        <div className='font-sourceSans'>
+            <div className='bg-base-200'>
                 <Navbar></Navbar>
             </div>
-
-            <div className='w-9/12 mx-auto'>
-                <h2 className="md:text-4xl py-8">NEW MOVIES OF THIS SEASON:</h2>
+           
+            <div className='w-9/12 mx-auto py-20'>
+                <h2 className="md:text-4xl pb-8">NEW MOVIES OF THIS SEASON:</h2>
                 <Banner></Banner>
             </div>
 
-            <div className="w-11/12 mx-auto py-10">
+            <div className='bg-base-200 py-20'>
+            <div className="w-11/12 mx-auto pb-10">
                 <h2 className='md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]'>Featured Movies:</h2>
 
                 <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8'>
@@ -39,8 +40,10 @@ const HomeLayout = () => {
                     }
                 </div>
             </div>
-            <div className='text-center pb-24'>
-                <NavLink to="/allMovies" className="btn px-12 mx-auto bg-white text-black">View All</NavLink>
+
+            <div className='text-center'>
+                <NavLink to="/allMovies" className="btn btn-outline px-16 mx-auto bg-white text-black">View All</NavLink>
+            </div>
             </div>
             
             <Plan></Plan>

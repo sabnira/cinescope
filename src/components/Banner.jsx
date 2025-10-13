@@ -16,7 +16,7 @@ const Banner = () => {
   ];
 
   return (
-    <div className="pb-24">
+    <div>
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={30}
@@ -25,7 +25,7 @@ const Banner = () => {
         pagination={{ clickable: true }}
         autoplay={{ delay: 1000, disableOnInteraction: false }}
         loop={true}
-        className="rounded-xl shadow-lg"
+        className="rounded-xl"
       >
         {images.map((src, index) => (
           <SwiperSlide key={index}>

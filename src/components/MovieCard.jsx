@@ -11,7 +11,7 @@ const MovieCard = ({ movie }) => {
     const { _id, poster, title, genre, duration, releaseYear, rating } = movie;
 
     return (
-        <div className="card bg-base-100 shadow-sm">
+        <div className="card bg-base-100 shadow-lg rounded-xl">
             <figure className="h-[270px]">
                 <img
                     className="w-full object-cover"
@@ -47,7 +47,7 @@ const MovieCard = ({ movie }) => {
                 </div>
 
                 <div className="card-actions pt-2">
-                    <NavLink to={`/movieDetails/${_id}`} className="btn bg-[#e50914]">See Details</NavLink>
+                    <NavLink to={`/movieDetails/${_id}`} className="btn text-white bg-[#e50914]">See Details</NavLink>
                 </div>
             </div>
         </div>

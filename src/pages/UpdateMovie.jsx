@@ -64,10 +64,13 @@ const UpdateMovie = () => {
     }
 
     return (
-        <div className="font-sourceSans bg-black pb-15">
-            <Navbar></Navbar>
+        <div className="font-sourceSans">
 
-            <div className="card bg-base-100 mx-2 md:w-2xl md:mx-auto shadow-2xl">
+             <div className="bg-base-200">
+                <Navbar></Navbar>
+            </div>
+
+            <div className="card bg-base-200 mx-2 md:w-2xl md:mx-auto my-20 rounded-none">
                 <div className="card-body">
                     <form onSubmit={handleUpdateMovie} className="form space-y-6 text-xl">
 
@@ -135,7 +138,7 @@ const UpdateMovie = () => {
                         </div>
 
 
-                        <button className="btn bg-[#e50914] w-full mt-4">Update Movie</button>
+                        <button className="btn text-white bg-[#e50914] w-full mt-4">Update Movie</button>
                     </form>
                 </div>
             </div>
