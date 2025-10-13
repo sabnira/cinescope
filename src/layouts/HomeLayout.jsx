@@ -3,6 +3,7 @@ import Banner from '../components/Banner';
 import Footer from '../components/Footer';
 import MovieCard from '../components/MovieCard';
 import { NavLink, useLoaderData } from 'react-router-dom';
+import Plan from '../components/Plan';
 
 
 const HomeLayout = () => {
@@ -28,17 +29,19 @@ const HomeLayout = () => {
                 <h2 className='md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]'>Featured Movies:</h2>
 
                 <div className='grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8'>
-                {
-                    topRatedMovies.map(movie => <MovieCard
-                    key={movie._id}
-                    movie={movie}
-                    ></MovieCard>)
-                }
+                    {
+                        topRatedMovies.map(movie => <MovieCard
+                            key={movie._id}
+                            movie={movie}
+                        ></MovieCard>)
+                    }
                 </div>
             </div>
-             <div className='text-center pb-10'>
+            <div className='text-center pb-20'>
                 <NavLink to="/allMovies" className="btn px-12 mx-auto bg-white text-black">View All</NavLink>
-             </div>
+            </div>
+            
+            <Plan></Plan>
 
             <Footer></Footer>
         </div>
