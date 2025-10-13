@@ -73,7 +73,7 @@ const Login = () => {
         <div className="font-sourceSans bg-black pb-20">
             <Navbar></Navbar>
 
-            <div className="card bg-base-100 w-xl mx-auto shadow-2xl">
+            <div className="card bg-base-100 mx-2 md:w-xl md:mx-auto shadow-2xl">
                 <div className="card-body p-8">
                     <h2 className="text-3xl mx-auto">Log in your Account</h2>
                     <form onSubmit={handleSubmit} className="form space-y-2 text-lg">

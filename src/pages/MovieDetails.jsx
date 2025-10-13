@@ -95,14 +95,16 @@ const MovieDetails = () => {
         <div className="font-sourceSans bg-black pb-20">
             <Navbar></Navbar>
 
-            <div className="card bg-base-100 flex flex-row md:w-5xl mx-auto p-6">
-                <figure className="h-[600px] w-1/2">
+            <div className="card bg-base-100 grid grid-cols-1 md:grid-cols-2 md:w-5xl mx-auto p-6">
+
+                <figure className="h-[600px]">
                     <img
                         className="w-full object-cover"
                         src={poster}
                         alt="movies" />
                 </figure>
-                <div className="card-body w-1/2">
+
+                <div className="card-body">
                     <h2 className="card-title text-3xl pb-2">{title}</h2>
 
                     <h4 className="text-lg py-4">{summary}</h4>
@@ -137,16 +139,17 @@ const MovieDetails = () => {
                     <div className="card-actions pt-6">
                         <div className="w-full grid grid-cols-2 gap-4">
 
-                            <button onClick={() => handleDelete(_id)} className="btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
+                            <button onClick={() => handleDelete(_id)} className="btn text-md md:text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white col-span-1 "><MdDeleteForever /> Delete Movie</button>
 
-                            <button onClick={() => handleAddFavorite()} className="btn text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
+                            <button onClick={() => handleAddFavorite()} className="btn text-md md:text-lg col-span-1  bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><MdFavorite /> Add to Favorite</button>
 
                         </div>
 
-                        <NavLink to={`/updateMovie/${_id}`} className="w-full btn text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</NavLink>
+                        <NavLink to={`/updateMovie/${_id}`} className="w-full btn text-md md:text-lg bg-gray-300 text-black hover:bg-[#e50914] hover:text-white"><GrUpdate /> Update Movie</NavLink>
 
                     </div>
                 </div>
+
             </div>
 
             <Footer></Footer>

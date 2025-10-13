@@ -16,8 +16,8 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Quick Links */}
-        <div>
+     
+        <div className="mx-auto">
           <h2 className="text-lg font-semibold text-white mb-3">Quick Links</h2>
           <ul className="space-y-2 text-sm">
             <li><a href="/" className="hover:text-[#e50914]">Home</a></li>
@@ -27,8 +27,8 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Support */}
-        <div>
+   
+        <div className="mx-auto">
           <h2 className="text-lg font-semibold text-white mb-3">Support</h2>
           <ul className="space-y-2 text-sm">
             <li><a className="hover:text-[#e50914]">Contact Us</a></li>
@@ -38,8 +38,8 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Follow Us */}
-        <div>
+    
+        <div className="mx-auto">
           <h2 className="text-lg font-semibold text-white mb-3">Follow Us</h2>
           <div className="flex gap-4 text-2xl">
             <a className="hover:text-[#e50914]"><FaFacebook /></a>
@@ -51,7 +51,6 @@ const Footer = () => {
 
       </div>
 
-      {/* Bottom Section */}
       <div className="border-t border-gray-800 py-4 text-center text-sm text-gray-500">
         © {new Date().getFullYear()} CineStream. All rights reserved.
       </div>

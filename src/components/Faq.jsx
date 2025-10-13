@@ -7,7 +7,7 @@ const Faq = () => {
                 Frequently Asked Questions
             </h2>
 
-            <div id="faqs" className="py-8 w-8/12 mx-auto">
+            <div id="faqs" className="py-8 md:w-8/12 mx-auto">
                 <div className="space-y-2">
 
                     <div className="collapse collapse-plus border p-2 bg-base-300">

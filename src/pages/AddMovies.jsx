@@ -49,24 +49,24 @@ const AddMovies = () => {
         <div className="font-sourceSans bg-black pb-15">
             <Navbar></Navbar>
 
-            <div className="card bg-base-100 w-2xl mx-auto shadow-2xl">
+            <div className="card bg-base-100 mx-2 md:w-2xl md:mx-auto shadow-2xl">
                 <div className="card-body">
                     <form onSubmit={handleAddMovies} className="form space-y-6 text-xl">
 
-                        <div className="flex gap-4">
-                            <div className="flex flex-col md:w-1/2">
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="flex flex-col">
                                 <label className="label pb-2">Poster</label>
                                 <input type="text" name="poster" className="input" placeholder="Poster URL" required/>
                             </div>
 
-                            <div className="flex flex-col md:w-1/2">
+                            <div className="flex flex-col">
                                 <label className="label pb-2">Title</label>
                                 <input type="text" name="title" className="input" placeholder="Movie Title" required/>
                             </div>
                         </div>
 
-                        <div className="flex gap-4">
-                            <div className="flex flex-col md:w-1/2">
+                        <div className="grid grid-cols-2  gap-4">
+                            <div className="flex flex-col">
                                 <label className="label pb-2">Genre</label>
                                 <select name="genre" className="select select-bordered" defaultValue="" required>
                                     <option value="" disabled>
@@ -82,19 +82,19 @@ const AddMovies = () => {
 
                             </div>
 
-                            <div className="flex flex-col md:w-1/2">
+                            <div className="flex flex-col">
                                 <label className="label pb-2">Duration</label>
                                 <input type="number" name="duration" className="input" placeholder="minutes" required />
                             </div>
                         </div>
 
-                        <div className="flex gap-4">
-                            <div className="flex flex-col md:w-1/2">
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="flex flex-col">
                                 <label className="label pb-2">Release Year</label>
                                 <input type="number" name="releaseYear" className="input" placeholder="Year" required/>
                             </div>
 
-                            <div className="flex flex-col md:w-1/2">
+                            <div className="flex flex-col">
                                 <label className="label pb-2">Rating</label>
                                 <input type="number" name="rating" className="input" placeholder="Rating" required />
                             </div>
@@ -102,7 +102,7 @@ const AddMovies = () => {
 
                         <div className="flex flex-col">
                             <label className="label pb-2">Summary</label>
-                            <textarea type="text" name="summary" className="textarea textarea-bordered w-full" placeholder="Write a short summary" cols="30" rows="2" required/>
+                            <textarea type="text" name="summary" className="textarea textarea-bordered w-full" placeholder="Write a short summary" cols="30" rows="3" required/>
                         </div>
 
 

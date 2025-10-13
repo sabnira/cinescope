@@ -24,7 +24,7 @@ const AllMovies = () => {
         <div className="font-sourceSans bg-black pb-15">
             <Navbar></Navbar>
 
-            <div className="w-4/12 mx-auto">
+            <div className="w-10/12 md:w-4/12 mx-auto">
                 <label className="input text-lg w-full">
                     <IoSearch className="opacity-60 text-xl" />
                     <input
