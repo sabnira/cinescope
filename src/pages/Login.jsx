@@ -5,6 +5,7 @@ import { useContext, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { AuthContext } from "../provider/AuthContext";
 import Swal from "sweetalert2";
+import Footer from "../components/Footer";
 
 
 const Login = () => {
@@ -114,7 +115,7 @@ const Login = () => {
                 </div>
             </div>
 
-
+            <Footer></Footer>
         </div>
     );
 };

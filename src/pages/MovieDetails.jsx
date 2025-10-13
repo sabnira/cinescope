@@ -12,6 +12,7 @@ import Swal from "sweetalert2";
 import { useContext } from "react";
 import { AuthContext } from "../provider/AuthContext";
 import { Rating } from "react-simple-star-rating";
+import Footer from "../components/Footer";
 
 
 const MovieDetails = () => {
@@ -147,6 +148,8 @@ const MovieDetails = () => {
                     </div>
                 </div>
             </div>
+
+            <Footer></Footer>
         </div>
     );
 };

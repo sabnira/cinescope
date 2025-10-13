@@ -6,6 +6,7 @@ import { MdAccessTime } from "react-icons/md";
 import { FaRegCalendarAlt, FaStar } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { Rating } from "react-simple-star-rating";
+import Footer from "../components/Footer";
 
 const FavoriteMovies = () => {
     const { user } = useContext(AuthContext);
@@ -115,6 +116,8 @@ const FavoriteMovies = () => {
                     </div>
                 )}
             </div>
+
+            <Footer></Footer>
         </div>
     );
 };

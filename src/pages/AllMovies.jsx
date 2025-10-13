@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import MovieCard from "../components/MovieCard";
 import { IoSearch } from "react-icons/io5";
 import { useEffect, useState } from "react";
+import Footer from "../components/Footer";
 
 const AllMovies = () => {
 
@@ -46,7 +47,8 @@ const AllMovies = () => {
                 </div>
 
             </div>
-
+            
+            <Footer></Footer>
         </div>
     );
 };

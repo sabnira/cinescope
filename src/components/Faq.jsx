@@ -1,13 +1,14 @@
-import Navbar from "./Navbar";
 
 const Faq = () => {
     return (
-        <div className="font-sourceSans bg-black pb-15">
-            <Navbar></Navbar>
-            <div id="faqs" className="py-8 w-6/12 mx-auto">
-                <div className="space-y-2">
+        <div className="w-10/12 mx-auto pb-15" >
+        
+            <h2 className="md:text-4xl mb-6 pl-2 border-l-4 border-[#e50914]">
+                Frequently Asked Questions
+            </h2>
 
-                    <p className=" text-4xl pb-6">Frequently Asked Questions</p>
+            <div id="faqs" className="py-8 w-8/12 mx-auto">
+                <div className="space-y-2">
 
                     <div className="collapse collapse-plus border p-2 bg-base-300">
                         <input type="radio" name="my-accordion-3" defaultChecked />
@@ -50,6 +51,7 @@ const Faq = () => {
                     </div>
                 </div>
             </div>
+
         </div>
     );
 };

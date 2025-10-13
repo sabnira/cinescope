@@ -14,7 +14,7 @@ const Navbar = () => {
         {user && <NavLink to="/addMovies">Add Movies</NavLink>}
         {user && <NavLink to="/favoriteMovie">My Favorites</NavLink>}
         
-        <NavLink to="/faq">FAQ</NavLink>
+        <NavLink to="/aboutUs">About Us</NavLink>
     </>
 
     return (

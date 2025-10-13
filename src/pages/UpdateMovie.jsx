@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import { NavLink, useLoaderData, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { Rating } from "react-simple-star-rating";
+import Footer from "../components/Footer";
 
 const UpdateMovie = () => {
 
@@ -139,7 +140,7 @@ const UpdateMovie = () => {
                 </div>
             </div>
 
-
+            <Footer></Footer>
         </div>
     );
 };

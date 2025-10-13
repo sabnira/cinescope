@@ -16,7 +16,7 @@ const Banner = () => {
   ];
 
   return (
-    <div className="pb-20">
+    <div className="pb-24">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={30}

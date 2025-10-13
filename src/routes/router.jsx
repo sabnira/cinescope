@@ -2,7 +2,6 @@ import {createBrowserRouter} from "react-router-dom";
 import Error from "../components/Error";
 import HomeLayout from "../layouts/HomeLayout";
 import AddMovies from "../pages/AddMovies";
-import Faq from "../components/faq";
 import MovieDetails from "../pages/MovieDetails";
 import UpdateMovie from "../pages/UpdateMovie";
 import FavoriteMovies from "../pages/FavoriteMovies";
@@ -10,6 +9,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
 import AllMovies from "../pages/AllMovies";
+import AboutUs from "../pages/AboutUs";
 
 const router = createBrowserRouter([
     {
@@ -49,8 +49,8 @@ const router = createBrowserRouter([
         element: <Register></Register>
     },
     {
-        path: "/faq",
-        element: <Faq></Faq>
+        path: "/aboutUs",
+        element: <AboutUs></AboutUs>
     },
 
 

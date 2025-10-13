@@ -2,7 +2,7 @@ import { CiCircleCheck, CiCircleMinus } from "react-icons/ci";
 
 const Plan = () => {
   return (
-    <div className="w-10/12 mx-auto pb-10">
+    <div className="w-10/12 mx-auto pb-24">
       <h2 className="md:text-4xl mb-10 pl-2 border-l-4 border-[#e50914]">
         Select your plan:
       </h2>
@@ -10,7 +10,7 @@ const Plan = () => {
       <div className="grid grid-col-1 md:grid-cols-3 gap-6">
 
         {/* Basic Plan */}
-        <div className="card bg-base-100 shadow-sm border-t-2 border-[#F9AB00]">
+        <div className="card bg-base-100 shadow-sm border-t-2 py-10 border-[#F9AB00]">
           <div className="card-body">
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold">Basic</h2>
@@ -47,7 +47,7 @@ const Plan = () => {
         </div>
 
         {/* Standard Plan */}
-        <div className="card bg-base-100 shadow-sm border-t-2 border-[#F06629]">
+        <div className="card bg-base-100 shadow-sm border-t-2 py-10 border-[#F06629]">
           <div className="card-body">
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold">Standard</h2>
@@ -84,7 +84,7 @@ const Plan = () => {
         </div>
 
         {/* Premium Plan */}
-        <div className="card bg-base-100 shadow-sm border-t-2 border-[#EB5757]">
+        <div className="card bg-base-100 shadow-sm border-t-2 py-10 border-[#EB5757]">
           <div className="card-body">
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-bold">Premium</h2>

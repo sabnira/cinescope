@@ -4,6 +4,8 @@ import Footer from '../components/Footer';
 import MovieCard from '../components/MovieCard';
 import { NavLink, useLoaderData } from 'react-router-dom';
 import Plan from '../components/Plan';
+import AboutUs from '../pages/AboutUs';
+import Faq from '../components/Faq';
 
 
 const HomeLayout = () => {
@@ -37,11 +39,13 @@ const HomeLayout = () => {
                     }
                 </div>
             </div>
-            <div className='text-center pb-20'>
+            <div className='text-center pb-24'>
                 <NavLink to="/allMovies" className="btn px-12 mx-auto bg-white text-black">View All</NavLink>
             </div>
             
             <Plan></Plan>
+
+            <Faq></Faq>
 
             <Footer></Footer>
         </div>
