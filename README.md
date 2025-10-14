@@ -1,6 +1,6 @@
 # 🎬 CineScope — Movie Portal
 
-**Live Site:** https://your-live-site-url.example.com  
+**Live Site:** https://magical-tarsier-3fee41.netlify.app/  
 
 ---
 
@@ -16,24 +16,15 @@
 - 🌓 **Dark / Light Theme Toggle:** Smooth theme switching with saved user preference.  
 - 📱 **Fully Responsive Design:** Optimized for mobile, tablet, and desktop devices.  
 - 🔍 **Search Functionality:** Quickly search movies by title on the “All Movies” page.  
-- 🧾 **Meaningful Notifications:** All CRUD and authentication feedback via Toast/SweetAlert — no default alerts used.  
-
----
-
-## 🧠 Extra Implementations
-✏️ **Update Movie** — Full CRUD support with validation.  
-🔍 **Search Movie by Title** — Search movies dynamically from client/server side.  
-🧾 **React Hook Form** — Used for at least one form (e.g., registration or add movie).  
-🌗 **Dark/Light Theme Toggle** — Persistent theme stored in localStorage.  
-⚡ **Reload-Safe Routing** — No crashes or redirects on page reload within private routes.  
+- 🧾 **Meaningful Notifications:** All CRUD and authentication feedback via Toast/SweetAlert.  
 
 ---
 
 ## 🧩 Tech Stack
-**Frontend:** React (Vite), Tailwind CSS, React Router DOM, React Hook Form, React Simple Star Rating, AOS, React Toastify / SweetAlert2  
+**Frontend:** React (Vite), Tailwind CSS, React Router DOM, React Hook Form, React Simple Star Rating, AOS, SweetAlert2  
 **Backend:** Node.js, Express.js, MongoDB (Mongoose)  
 **Authentication:** Firebase Authentication (Email/Password + Google)  
-**Deployment:** Client – Netlify / Firebase / Surge | Server – Vercel  
+**Deployment:** Client – Netlify | Server – Vercel  
 
 ---
 

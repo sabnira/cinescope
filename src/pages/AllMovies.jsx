@@ -13,7 +13,7 @@ const AllMovies = () => {
     const [search, setSearch] = useState("");
 
     useEffect(() => {
-        fetch(`http://localhost:4000/movie?searchParams=${search}`)
+        fetch(`https://cinescope-server.vercel.app/movie?searchParams=${search}`)
             .then((res) => res.json())
             .then((data) => {
                 setMovies(data);

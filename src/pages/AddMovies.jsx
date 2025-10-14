@@ -23,7 +23,7 @@ const AddMovies = () => {
         console.log(newMovie);
 
         //send data to the server
-        fetch('http://localhost:4000/movie', {
+        fetch('https://cinescope-server.vercel.app/movie', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'

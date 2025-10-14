@@ -38,7 +38,7 @@ const MovieDetails = () => {
         }).then((result) => {
             if (result.isConfirmed) {
 
-                fetch(`http://localhost:4000/movie/${_id}`, {
+                fetch(`https://cinescope-server.vercel.app/movie/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())
@@ -65,7 +65,7 @@ const MovieDetails = () => {
             movieId: _id, userEmail: user.email, title, poster, genre, duration, releaseYear, rating, summary
         };
 
-        fetch('http://localhost:4000/favoriteMovie', {
+        fetch('https://cinescope-server.vercel.app/favoriteMovie', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'

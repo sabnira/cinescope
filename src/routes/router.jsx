@@ -15,7 +15,7 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <HomeLayout></HomeLayout>,
-        loader: () => fetch('http://localhost:4000/movie')
+        loader: () => fetch('https://cinescope-server.vercel.app/movie')
     },
     {
         path: "/addMovies",
@@ -24,12 +24,12 @@ const router = createBrowserRouter([
     {
         path: "/movieDetails/:id",
         element: <PrivateRoute><MovieDetails></MovieDetails></PrivateRoute>,
-        loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
+        loader: ({params}) => fetch(`https://cinescope-server.vercel.app/movie/${params.id}`)
     },
     {
         path: "/updateMovie/:id",
         element: <PrivateRoute><UpdateMovie></UpdateMovie></PrivateRoute>,
-        loader: ({params}) => fetch(`http://localhost:4000/movie/${params.id}`)
+        loader: ({params}) => fetch(`https://cinescope-server.vercel.app/movie/${params.id}`)
     },
     {
         path: "/favoriteMovie",
@@ -38,7 +38,7 @@ const router = createBrowserRouter([
     {
         path: "/allMovies",
         element: <AllMovies></AllMovies>,
-        loader: () => fetch('http://localhost:4000/movie'),
+        loader: () => fetch('https://cinescope-server.vercel.app/movie'),
     },
     {
         path: "/login",

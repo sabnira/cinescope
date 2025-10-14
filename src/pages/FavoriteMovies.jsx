@@ -15,7 +15,7 @@ const FavoriteMovies = () => {
     // Fetch favorites for logged-in user
     useEffect(() => {
         if (user?.email) {
-            fetch(`http://localhost:4000/favoriteMovie?email=${user.email}`)
+            fetch(`https://cinescope-server.vercel.app/favoriteMovie?email=${user.email}`)
                 .then((res) => res.json())
                 .then((data) => setFavorites(data))
                 .catch((error) => console.error("Error fetching favorites:", error));
@@ -34,7 +34,7 @@ const FavoriteMovies = () => {
             confirmButtonText: "Yes, Remove it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:4000/favoriteMovie/${id}`, {
+                fetch(`https://cinescope-server.vercel.app/favoriteMovie/${id}`, {
                     method: "DELETE",
                 })
                     .then((res) => res.json())

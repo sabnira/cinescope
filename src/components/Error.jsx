@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-// import DynamicTitle from "./DynamicTitle";
 
 const Error = () => {
   const navigate = useNavigate();
@@ -10,7 +9,6 @@ const Error = () => {
 
   return (
     <div className="flex flex-col items-center justify-center h-screen text-center">
-        {/* <DynamicTitle></DynamicTitle> */}
       <h2 className="text-8xl font-bold text-red-700">404</h2>
       <p className="mt-4 text-2xl">Oops! Page Not Found</p>
       <p className="my-6 text-lg">

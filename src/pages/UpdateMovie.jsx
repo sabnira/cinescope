@@ -38,7 +38,7 @@ const UpdateMovie = () => {
         console.log(updatedMovie);
 
         //send data to the server
-        fetch(`http://localhost:4000/movie/${_id}`, {
+        fetch(`https://cinescope-server.vercel.app/movie/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'
