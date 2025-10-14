@@ -1,16 +1,39 @@
-# React + Vite
+# 🎬 CineScope — Movie Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live Site:** https://your-live-site-url.example.com  
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Project Summary
+**CineScope** is a responsive, dynamic **Movie Portal** built for movie lovers to explore, add, and manage films easily. It features Firebase authentication, MongoDB-backed CRUD functionality, and a modern UI designed for smooth and engaging user interaction. Users can log in, add their favorite movies, and maintain personalized movie collections.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ⭐ Key Features
+- 🎞️ **Dynamic Movie Management:** Add, update, delete, and browse movies with validation and visual feedback.  
+- ⭐ **Favorites System:** Logged-in users can mark and manage their favorite movies easily.  
+- 🔐 **Secure Authentication:** Firebase login and registration with Google sign-in and protected routes.  
+- 🌓 **Dark / Light Theme Toggle:** Smooth theme switching with saved user preference.  
+- 📱 **Fully Responsive Design:** Optimized for mobile, tablet, and desktop devices.  
+- 🔍 **Search Functionality:** Quickly search movies by title on the “All Movies” page.  
+- 🧾 **Meaningful Notifications:** All CRUD and authentication feedback via Toast/SweetAlert — no default alerts used.  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🧠 Extra Implementations
+✏️ **Update Movie** — Full CRUD support with validation.  
+🔍 **Search Movie by Title** — Search movies dynamically from client/server side.  
+🧾 **React Hook Form** — Used for at least one form (e.g., registration or add movie).  
+🌗 **Dark/Light Theme Toggle** — Persistent theme stored in localStorage.  
+⚡ **Reload-Safe Routing** — No crashes or redirects on page reload within private routes.  
+
+---
+
+## 🧩 Tech Stack
+**Frontend:** React (Vite), Tailwind CSS, React Router DOM, React Hook Form, React Simple Star Rating, AOS, React Toastify / SweetAlert2  
+**Backend:** Node.js, Express.js, MongoDB (Mongoose)  
+**Authentication:** Firebase Authentication (Email/Password + Google)  
+**Deployment:** Client – Netlify / Firebase / Surge | Server – Vercel  
+
+---
+
