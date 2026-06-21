@@ -1,6 +1,6 @@
 # 🎬 CineScope — Movie Portal
 
-**Live Site:** https://magical-tarsier-3fee41.netlify.app/  
+**Live Site:** https://cinescope-e7f72.web.app/
 
 ---
 
